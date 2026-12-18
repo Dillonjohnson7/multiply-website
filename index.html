@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://sablerobotics.ai/brand/og.png">
 <meta name="twitter:card" content="summary">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300;1,9..40,400&family=Space+Mono:wght@400;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300;1,9..40,400&display=swap');
   :root {
     --black: #000000;
     --white: #FAFAFA;
@@ -23,7 +23,6 @@
     --gray: #888888;
     --dark: #0A0A0A;
     --font-display: 'DM Sans', sans-serif;
-    --font-mono: 'Space Mono', monospace;
   }
 
   * {
@@ -93,28 +92,6 @@
   }
 
 
-  .hero-wordmark {
-    color: var(--white);
-    font-family: var(--font-display);
-    font-size: 5.5rem;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    margin-top: -10px;
-    animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
-    opacity: 0;
-  }
-
-  .hero-tagline {
-    color: var(--gray);
-    font-family: var(--font-display);
-    font-size: 1.15rem;
-    font-weight: 300;
-    letter-spacing: 0.02em;
-    margin-top: 12px;
-    animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
-    opacity: 0;
-  }
-
   .scroll-arrow {
     position: absolute;
     bottom: 36px;
@@ -158,90 +135,7 @@
   }
 
   /* ═══════════════════════════════════════════
-     SECTION 2 - THE STORY (White, editorial)
-     ═══════════════════════════════════════════ */
-  .story {
-    min-height: 100vh;
-    background: #FFFFFF;
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
-    padding: 48px 56px 80px;
-    position: relative;
-  }
-
-  .story-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 48px;
-  }
-
-  .story-logo {
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    font-size: 9.5rem;
-    font-weight: 700;
-    letter-spacing: -0.04em;
-    line-height: 0.85;
-    color: var(--black);
-  }
-
-  .story-meta {
-    text-align: right;
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    font-size: 0.78rem;
-    line-height: 1.6;
-    color: var(--black);
-    letter-spacing: 0.03em;
-    padding-top: 8px;
-    font-weight: 400;
-    white-space: nowrap;
-  }
-
-  .story-body {
-    display: grid;
-    grid-template-columns: minmax(0, 560px) 1fr;
-    gap: 56px;
-    align-items: center;
-  }
-
-  .story-copy {
-    max-width: 620px;
-  }
-
-  .story-copy p {
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    font-size: 0.98rem;
-    line-height: 1.72;
-    color: var(--black);
-    margin-bottom: 24px;
-    font-weight: 400;
-  }
-
-  .story-copy p:last-child {
-    margin-bottom: 0;
-  }
-
-  .story-copy .highlight {
-    color: var(--purple);
-    font-weight: 400;
-  }
-
-
-  .story-photo {
-    width: 90%;
-    margin-left: auto;
-    object-fit: cover;
-    display: block;
-  }
-
-  .story-photo-label {
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    font-size: 0.85rem;
-    color: #999;
-  }
-
-  /* ═══════════════════════════════════════════
-     SECTION 2b - DEMOS GRID (black, 5x5)
+     SECTION 2 - DEMOS GRID (black, fits one screen)
      ═══════════════════════════════════════════ */
   .demos {
     --cols: 5;
@@ -323,10 +217,89 @@
   }
 
   /* ═══════════════════════════════════════════
-     SECTION 3 - THE FOOTER
+     SECTION 3 - THE STORY (White, editorial)
+     ═══════════════════════════════════════════ */
+  .story {
+    min-height: 100vh;
+    min-height: 100svh;
+    background: #FFFFFF;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    padding: 48px 56px 80px;
+    position: relative;
+  }
+
+  .story-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 48px;
+  }
+
+  .story-logo {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 9.5rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.85;
+    color: var(--black);
+  }
+
+  .story-meta {
+    text-align: right;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: var(--black);
+    letter-spacing: 0.03em;
+    padding-top: 8px;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  .story-body {
+    display: grid;
+    grid-template-columns: minmax(0, 560px) 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .story-copy {
+    max-width: 620px;
+  }
+
+  .story-copy p {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 0.98rem;
+    line-height: 1.72;
+    color: var(--black);
+    margin-bottom: 24px;
+    font-weight: 400;
+  }
+
+  .story-copy p:last-child {
+    margin-bottom: 0;
+  }
+
+  .story-copy .highlight {
+    color: var(--purple);
+    font-weight: 400;
+  }
+
+
+  .story-photo {
+    width: 90%;
+    margin-left: auto;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* ═══════════════════════════════════════════
+     SECTION 4 - THE FOOTER
      ═══════════════════════════════════════════ */
   .footer {
     height: 100vh;
+    height: 100svh;
     background: var(--black);
     color: var(--white);
     scroll-snap-align: start;
@@ -400,36 +373,6 @@
   }
 
   /* ═══════════════════════════════════════════
-     ANIMATIONS
-     ═══════════════════════════════════════════ */
-  @keyframes fadeInScale {
-    from {
-      opacity: 0;
-      transform: scale(0.8);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 0.5; }
-    50% { opacity: 1; }
-  }
-
-  /* ═══════════════════════════════════════════
      RESPONSIVE
      ═══════════════════════════════════════════ */
   @media (max-width: 900px) {
@@ -466,9 +409,6 @@
       padding: 28px 24px;
     }
 
-    .hero-wordmark {
-      font-size: 3.5rem;
-    }
   }
 </style>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -493,7 +433,7 @@
   </section>
 
   <!-- ════════════════════════════════════════
-       SECTION 2b - DEMOS GRID
+       SECTION 2 - DEMOS GRID
        ════════════════════════════════════════ -->
   <section class="demos">
     <div class="demos-head">
@@ -529,7 +469,7 @@
   </section>
 
   <!-- ════════════════════════════════════════
-       SECTION 2 - STORY
+       SECTION 3 - STORY
        ════════════════════════════════════════ -->
   <section class="story">
     <div class="story-header">
@@ -567,7 +507,7 @@
   </section>
 
   <!-- ════════════════════════════════════════
-       SECTION 3 - FOOTER
+       SECTION 4 - FOOTER
        ════════════════════════════════════════ -->
   <section class="footer">
     <div class="footer-corners-top">
