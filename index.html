@@ -241,6 +241,72 @@
   }
 
   /* ═══════════════════════════════════════════
+     SECTION 2b - DEMOS GRID (black, 5x5)
+     ═══════════════════════════════════════════ */
+  .demos {
+    --cols: 5;
+    background: var(--black);
+    color: var(--white);
+    scroll-snap-align: start;
+    padding: 56px 0 0;
+  }
+
+  .demos-head {
+    text-align: center;
+    padding: 0 56px 32px;
+  }
+
+  .demos-head h2 {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 2.6rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .demos-head p {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: var(--gray);
+    font-size: 1.05rem;
+    font-weight: 400;
+    margin-top: 12px;
+  }
+
+  .demos-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), 1fr);
+    gap: 3px;
+  }
+
+  .tile {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: var(--dark);
+    overflow: hidden;
+  }
+
+  .tile video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .tile figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 18px 10px 7px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.75));
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    pointer-events: none;
+  }
+
+  /* ═══════════════════════════════════════════
      SECTION 3 - THE FOOTER
      ═══════════════════════════════════════════ */
   .footer {
@@ -350,7 +416,14 @@
   /* ═══════════════════════════════════════════
      RESPONSIVE
      ═══════════════════════════════════════════ */
+  @media (max-width: 1100px) {
+    .demos { --cols: 3; }
+  }
+
   @media (max-width: 900px) {
+    .demos { --cols: 2; padding-top: 40px; }
+    .demos-head { padding: 0 24px 24px; }
+    .demos-head h2 { font-size: 1.6rem; }
     .story {
       padding: 32px 24px 60px;
     }
@@ -448,6 +521,38 @@
   </section>
 
   <!-- ════════════════════════════════════════
+       SECTION 2b - DEMOS GRID
+       ════════════════════════════════════════ -->
+  <section class="demos">
+    <div class="demos-head">
+      <h2>Control objects. Control machines.</h2>
+      <p>Physical AI that actually works with your production line</p>
+    </div>
+    <div class="demos-grid">
+      <figure class="tile"><video muted loop playsinline preload="none" poster="/media/grid/vacuum-former.jpg" aria-label="Vacuum former"><source src="/media/grid/vacuum-former.mp4" type="video/mp4"></video><figcaption>Vacuum former</figcaption></figure>
+      <figure class="tile"><video muted loop playsinline preload="none" poster="/media/grid/sim-reflow-oven.jpg" aria-label="Reflow oven · sim"><source src="/media/grid/sim-reflow-oven.mp4" type="video/mp4"></video><figcaption>Reflow oven · sim</figcaption></figure>
+      <figure class="tile"><video muted loop playsinline preload="none" poster="/media/grid/touchscreen-hmi.jpg" aria-label="Touchscreen HMI"><source src="/media/grid/touchscreen-hmi.mp4" type="video/mp4"></video><figcaption>Touchscreen HMI</figcaption></figure>
+      <figure class="tile"><video muted loop playsinline preload="none" poster="/media/grid/sim-humanoid-fixture.jpg" aria-label="Test fixture · sim"><source src="/media/grid/sim-humanoid-fixture.mp4" type="video/mp4"></video><figcaption>Test fixture · sim</figcaption></figure>
+      <figure class="tile"><video muted loop playsinline preload="none" poster="/media/grid/shop-press.jpg" aria-label="Shop press"><source src="/media/grid/shop-press.mp4" type="video/mp4"></video><figcaption>Shop press</figcaption></figure>
+      <figure class="tile"><video muted loop playsinline preload="none" poster="/media/grid/sim-pad-printer.jpg" aria-label="Pad printer · sim"><source src="/media/grid/sim-pad-printer.mp4" type="video/mp4"></video><figcaption>Pad printer · sim</figcaption></figure>
+      <figure class="tile"><video muted loop playsinline preload="none" poster="/media/grid/curing-oven.jpg" aria-label="Curing oven"><source src="/media/grid/curing-oven.mp4" type="video/mp4"></video><figcaption>Curing oven</figcaption></figure>
+      <figure class="tile"><video muted loop playsinline preload="none" poster="/media/grid/print-removal-wrist.jpg" aria-label="Print removal · wrist cam"><source src="/media/grid/print-removal-wrist.mp4" type="video/mp4"></video><figcaption>Print removal · wrist cam</figcaption></figure>
+      <figure class="tile"><video muted loop playsinline preload="none" poster="/media/grid/sim-chip-cell.jpg" aria-label="Printer cell · sim"><source src="/media/grid/sim-chip-cell.mp4" type="video/mp4"></video><figcaption>Printer cell · sim</figcaption></figure>
+      <figure class="tile"><video muted loop playsinline preload="none" poster="/media/grid/phone-calculator.jpg" aria-label="Phone calculator"><source src="/media/grid/phone-calculator.mp4" type="video/mp4"></video><figcaption>Phone calculator</figcaption></figure>
+      <figure class="tile"><video muted loop playsinline preload="none" poster="/media/grid/aligner-unload.jpg" aria-label="Dental model unloading"><source src="/media/grid/aligner-unload.mp4" type="video/mp4"></video><figcaption>Dental model unloading</figcaption></figure>
+      <figure class="tile"><video muted loop playsinline preload="none" poster="/media/grid/sim-ultrasonic-cleaner.jpg" aria-label="Ultrasonic cleaner · sim"><source src="/media/grid/sim-ultrasonic-cleaner.mp4" type="video/mp4"></video><figcaption>Ultrasonic cleaner · sim</figcaption></figure>
+      <figure class="tile"><video muted loop playsinline preload="none" poster="/media/grid/four-box-pick.jpg" aria-label="Printer unloading"><source src="/media/grid/four-box-pick.mp4" type="video/mp4"></video><figcaption>Printer unloading</figcaption></figure>
+      <figure class="tile"><video muted loop playsinline preload="none" poster="/media/grid/dexterous-hand-bins.jpg" aria-label="Dexterous hand"><source src="/media/grid/dexterous-hand-bins.mp4" type="video/mp4"></video><figcaption>Dexterous hand</figcaption></figure>
+      <figure class="tile"><video muted loop playsinline preload="none" poster="/media/grid/sim-punch-cleaning.jpg" aria-label="Part cleaning · sim"><source src="/media/grid/sim-punch-cleaning.mp4" type="video/mp4"></video><figcaption>Part cleaning · sim</figcaption></figure>
+      <figure class="tile"><video muted loop playsinline preload="none" poster="/media/grid/curing-oven-2.jpg" aria-label="Curing oven"><source src="/media/grid/curing-oven-2.mp4" type="video/mp4"></video><figcaption>Curing oven</figcaption></figure>
+      <figure class="tile"><video muted loop playsinline preload="none" poster="/media/grid/vacuum-former-2.jpg" aria-label="Vacuum former"><source src="/media/grid/vacuum-former-2.mp4" type="video/mp4"></video><figcaption>Vacuum former</figcaption></figure>
+      <figure class="tile"><video muted loop playsinline preload="none" poster="/media/grid/print-removal-front.jpg" aria-label="Print removal"><source src="/media/grid/print-removal-front.mp4" type="video/mp4"></video><figcaption>Print removal</figcaption></figure>
+      <figure class="tile"><video muted loop playsinline preload="none" poster="/media/grid/snapmaker-printer.jpg" aria-label="Desktop printer"><source src="/media/grid/snapmaker-printer.mp4" type="video/mp4"></video><figcaption>Desktop printer</figcaption></figure>
+      <figure class="tile"><video muted loop playsinline preload="none" poster="/media/grid/sim-wax-tree.jpg" aria-label="Assembly · sim"><source src="/media/grid/sim-wax-tree.mp4" type="video/mp4"></video><figcaption>Assembly · sim</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
        SECTION 3 - FOOTER
        ════════════════════════════════════════ -->
   <section class="footer">
@@ -477,5 +582,19 @@
   </section>
 
   <script src="animations/logo-in.js"></script>
+  <script>
+    // play tiles only while visible; posters only for reduced motion
+    (function () {
+      var vids = document.querySelectorAll('.tile video');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) { var p = e.target.play(); if (p) p.catch(function () {}); }
+          else e.target.pause();
+        });
+      }, { rootMargin: '100px' });
+      vids.forEach(function (v) { io.observe(v); });
+    })();
+  </script>
 </body>
 </html>
