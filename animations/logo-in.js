@@ -10,5 +10,5 @@ tl.to("#scrollArrow", { opacity: 1, duration: 0.6, ease: "power1.out", onComplet
 
 // click arrow to scroll to next section
 document.getElementById('scrollArrow').addEventListener('click', function() {
-  document.querySelector('.story').scrollIntoView({ behavior: 'smooth' });
+  document.querySelector('.demos').scrollIntoView({ behavior: 'smooth' });
 });
